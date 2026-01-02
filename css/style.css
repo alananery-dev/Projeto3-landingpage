@@ -1,0 +1,513 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ============================================================
+   1. VARIÁVEIS E RESET (PALETA CLEAN VIP - ROSÉ & BEGE)
+   ============================================================ */
+:root {
+    --primary: #8E6D5A;       /* Marrom Rosé (Para textos de destaque) */
+    --accent: #D4A373;        /* Dourado Matte / Champagne */
+    --accent-hover: #BFA07D;
+    --text-dark: #5C4B40;     /* Café Suave para leitura */
+    --text-light: #A69082;
+    --bg-light: #FAF7F2;      /* Bege Creme Claríssimo */
+    --white: #FFFFFF;
+    --header-bg: #F5EEE6;     /* Bege Champagne para Header/Footer */
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ============================================================
+   2. HEADER (STICKY + GLASSMORPHISM)
+   ============================================================ */
+.main-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(229, 207, 181, 0.95); /* Bege Champagne Soft */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+    transition: var(--transition);
+}
+
+.logo a {
+    display: inline-block;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.logo a:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+.logo img {
+    display: block;
+    height: 50px;
+    width: auto;
+}
+
+.main-header nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.main-header nav a {
+    color: var(--text-dark); /* Texto escuro sobre fundo claro */
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.main-header nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent);
+    transition: var(--transition);
+}
+
+.main-header nav a:hover::after {
+    width: 100%;
+}
+
+.btn-contato {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.btn-contato:hover {
+    background: var(--accent);
+    color: var(--white);
+}
+
+/* ============================================================
+   3. HERO SECTION (IMPACTO)
+   ============================================================ */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Imagem com overlay mais claro para combinar com o tema Bege */
+    background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), 
+                url('../img/premium_photo-1661387951045-132bf5d54127.avif') no-repeat center center/cover;
+    padding: 0 20px;
+    color: var(--text-dark);
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    max-width: 900px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: var(--text-dark);
+}
+
+.btn-cta {
+    background-color: var(--accent);
+    color: var(--white);
+    padding: 20px 40px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 163, 115, 0.3);
+    animation: pulse 2s infinite;
+    transition: var(--transition);
+}
+
+.btn-cta:hover {
+    transform: scale(1.05);
+    background-color: var(--accent-hover);
+}
+
+.btn-contato, .btn-cta {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(212, 163, 115, 0.6); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 163, 115, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 163, 115, 0); }
+}
+
+/* ============================================================
+   4. VANTAGENS (GRID RESPONSIVO)
+   ============================================================ */
+.vantagens {
+    padding: 100px 8%;
+    background-color: var(--bg-light);
+    text-align: center;
+}
+
+.vantagens h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 50px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.grid-vantagens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card-vantagem {
+    background: var(--white);
+    padding: 50px 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(142, 109, 90, 0.05);
+    transition: var(--transition);
+    border-bottom: 3px solid transparent;
+}
+
+.card-vantagem:hover {
+    transform: translateY(-10px);
+    border-bottom: 3px solid var(--accent);
+}
+
+.card-vantagem h3 {
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+/* ============================================================
+   5. SOBRE (LAYOUT 2 COLUNAS)
+   ============================================================ */
+.sobre {
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.sobre-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.sobre .texto { flex: 1; margin-right: 40px; }
+.sobre .imagem { flex: 1; }
+
+.sobre img {
+    width: 90%;
+    border-radius: 20px;
+    box-shadow: 20px 20px 0px var(--accent);
+}
+
+.sobre h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary);
+}
+
+/* ============================================================
+   6. DEPOIMENTOS
+   ============================================================ */
+.depoimentos {
+    padding: 100px 8%;
+    background: rgba(229, 207, 181, 0.95); /* Fundo Rosé Escuro */
+    color: var(--white);
+    text-align: center;
+}
+
+.grid-depoimentos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.card-depoimento {
+    background: rgba(255, 255, 255, 0.242);
+    padding: 30px;
+    border-radius: 10px;
+    font-style: italic;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-depoimento cite {
+    display: block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-style: normal;
+    font-weight: bold;
+}
+
+/* Botão WhatsApp Flutuante */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    z-index: 2000;
+    transition: all 0.3s ease;
+}
+
+.wa-text {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 0.5s ease;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-5px);
+    background-color: #20ba5a;
+}
+
+.whatsapp-float:hover .wa-text {
+    max-width: 200px;
+}
+
+/* ============================================================
+   FOOTER VIP PREMIUM (TEMA CLARO LUXO)
+   ============================================================ */
+.main-footer {
+    background-color: rgba(199, 177, 152, 0.95);; /* Bege Champagne */
+    color: var(--white);
+    padding: 80px 8% 30px 8%;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+.footer-column h4 {
+    color: var(--primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.footer-logo {
+    height: 45px;
+    margin-bottom: 20px;
+    /* Removido o filtro invert para a logo aparecer original no fundo claro */
+}
+
+.branding p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    max-width: 300px;
+}
+
+.links ul {
+    list-style: none;
+}
+
+.links ul li {
+    margin-bottom: 12px;
+}
+
+.links ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.links ul li a:hover {
+    color: var(--accent);
+    padding-left: 5px;
+}
+
+.address-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.address-item .icon {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+.address-item p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    padding-top: 30px;
+    border-top: 1px solid rgba(142, 109, 90, 0.1);
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   8. RESPONSIVIDADE (MOBILE)
+   ============================================================ */
+.mobile-menu-icon {
+    display: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.mobile-menu-icon div {
+    width: 32px;
+    height: 2px;
+    background-color: var(--accent);
+    margin: 8px;
+    transition: var(--transition);
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-icon {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+        background: var(--header-bg); /* Menu mobile agora é bege */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transform: translateX(100%);
+        transition: transform 0.4s ease-in;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .nav-menu a {
+        font-size: 1.5rem;
+        color: var(--primary); /* Texto do menu mobile em destaque */
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    .mobile-menu-icon.active .line1 {
+        transform: rotate(-45deg) translate(-8px, 8px);
+    }
+    .mobile-menu-icon.active .line2 {
+        opacity: 0;
+    }
+    .mobile-menu-icon.active .line3 {
+        transform: rotate(45deg) translate(-5px, -7px);
+    }
+    
+    .hero h1 { font-size: 2.2rem; }
+    
+    .sobre {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sobre .texto {
+        margin-right: 0;
+    }
+    
+    .sobre img {
+        margin-top: 40px;
+        box-shadow: 10px 10px 0px var(--accent);
+    }
+
+    .sobre-content {
+        flex-direction: column;
+    }
+
+    .wa-text { display: none; }
+    .whatsapp-float {
+        padding: 15px;
+        border-radius: 50%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .footer-column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .branding p {
+        max-width: 100%;
+    }
+}

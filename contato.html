@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Avaliação | BioEstética</title>
+    <link rel="stylesheet" href="css/style.css"> 
+    <link rel="stylesheet" href="css/contato.css">
+    <script src="js/script.js" defer></script>
+    <link rel="shortcut icon" href="img/4.png" type="image/x-icon">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html#home">
+              <img src="img/3 (1).png" alt="Logotipo BioEstética">
+            </a>
+        </div>
+        
+        <div class="mobile-menu-icon" onclick="toggleMenu()">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#vantagens">Diferenciais</a></li>
+                <li><a href="index.html#sobre">Sobre</a></li>
+                <li><a href="index.html#depoimentos">Depoimentos</a></li>
+                <li><button class="btn-contato">Contato</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="contato" class="contato-section">
+            <div class="container">
+                <div class="contato-wrapper">
+                    
+                    <div class="contato-info">
+                        <h2>Agende sua Avaliação</h2>
+                        <p>Nossa equipe de especialistas está pronta para criar um protocolo exclusivo para realçar sua beleza.</p>
+                        
+                        <div class="info-card">
+                            <div class="icon-box">📍</div>
+                            <div class="info-content">
+                                <h4>Localização</h4>
+                                <p>Av. Paulista, 1000 - São Paulo, SP</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="icon-box">📞</div>
+                            <div class="info-content">
+                                <h4>Telefone</h4>
+                                <p>(11) 99999-9999</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="icon-box">✉️</div>
+                            <div class="info-content">
+                                <h4>E-mail</h4>
+                                <p>contato@bioestetica.com.br</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contato-form">
+                        <form action="https://formspree.io/f/seu-id-aqui" method="POST">
+                            <div class="input-group">
+                                <label for="nome">Nome Completo</label>
+                                <input type="text" id="nome" name="nome" placeholder="Ex: Ana Souza" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="ana@exemplo.com" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="assunto">Procedimento de Interesse</label>
+                                <select id="assunto" name="assunto">
+                                    <option value="harmonizacao">Harmonização Facial</option>
+                                    <option value="botox">Botox / Preenchimento</option>
+                                    <option value="corporal">Estética Corporal</option>
+                                    <option value="outro">Outros Procedimentos</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="mensagem">Conte-nos seus objetivos</label>
+                                <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva o que gostaria de melhorar..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-enviar">Solicitar Agendamento</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+   <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-column branding">
+                <img src="img/3 (1).png" alt="Logo BioEstética" class="footer-logo">
+                <p>Excelência e dedicação em cada detalhe. Nosso compromisso é com a sua beleza e autoestima.</p>
+            </div>
+
+            <div class="footer-column links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#sobre">Sobre Nós</a></li>
+                    <li><a href="index.html#vantagens">Diferenciais</a></li>
+                    <li><a href="contato.html">Agendar Avaliação</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column contact">
+                <h4>Onde Estamos</h4>
+                <div class="address-item">
+                    <span class="icon">📍</span>
+                    <p>Edifício Corporate Platinum<br>
+                    Av. Paulista, 1000 | 12º Andar<br>
+                    Bela Vista, São Paulo - SP</p>
+                </div>
+                <div class="address-item">
+                    <span class="icon">📞</span>
+                    <p>(11) 99999-9999</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 BioEstética Avançada. Todos os direitos reservados. | CNPJ: 00.000.000/0001-00</p>
+        </div>
+    </footer>
+</body>
+</html>

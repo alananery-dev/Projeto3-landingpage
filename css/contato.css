@@ -1,0 +1,159 @@
+.contato-section {
+    padding: 150px 8% 100px 8%;
+    background: linear-gradient(135deg, #fdfbf7 0%, #f5eee8 100%); /* Fundo Areia/Pérola VIP */
+    min-height: 100vh;
+}
+
+.contato-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Coluna de Informações */
+.contato-info {
+    padding-right: 20px;
+}
+
+.contato-info h2 {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    position: relative;
+    line-height: 1.1;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.contato-info h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent); /* Rosé Gold */
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+.contato-info p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    max-width: 400px;
+}
+
+/* Cards de Informação */
+.info-card {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border-left: 4px solid var(--accent);
+    transition: var(--transition);
+}
+
+.info-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(226, 181, 154, 0.15);
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(226, 181, 154, 0.15); /* Rosé Suave */
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.info-content h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    font-weight: 700;
+}
+
+.info-content p {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+/* ============================================================
+   COLUNA DO FORMULÁRIO (DIREITA)
+   ============================================================ */
+.contato-form {
+    background: var(--white);
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+    outline: none;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(226, 181, 154, 0.1);
+}
+
+.btn-enviar {
+    width: 100%;
+    background-color: var(--primary); /* Grafite VIP */
+    color: var(--white);
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.btn-enviar:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .contato-wrapper {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+}
